@@ -4,6 +4,20 @@
 
 ![GitHub Metrics](assets/metrics.svg)
 
+## Public Repositories
+
+<!-- REPOS:START -->
+Total: **5 public repositories** (sorted by last update, excluding forks).
+
+| Repository | Description | Language | Stars | Last updated |
+| :--- | :--- | :---: | :---: | :---: |
+| [chesstal-rs](https://github.com/tuliovianna-lab/chesstal-rs) | Chess image to FEN: recognize chess positions from screenshots and printed diagrams… | Rust | 0 | 2026-12-18 |
+| [chesstal-desktop](https://github.com/tuliovianna-lab/chesstal-desktop) | Desktop app (Tauri) for ChessTal: chess diagram / screenshot → FEN | TypeScript | 1 | 2026-12-07 |
+| [chesstal](https://github.com/tuliovianna-lab/chesstal) | Lightweight Python library using computer vision & CNN to detect chessboards from images… | Python | 1 | 2026-12-06 |
+| [notes-canvas-openwebui](https://github.com/tuliovianna-lab/notes-canvas-openwebui) | ChatGPT-Canvas-style editing for Open WebUI Notes that works with any model… | Python | 0 | 2026-09-28 |
+| [super-video-downloader](https://github.com/tuliovianna-lab/super-video-downloader) | Chrome/Edge extension that detects and downloads YouTube videos and playlists using… | TypeScript | 0 | 2026-08-03 |
+<!-- REPOS:END -->
+
 ## Open Source Contributions (Merged PRs)
 
 <!-- CONTRIBUTIONS:START -->

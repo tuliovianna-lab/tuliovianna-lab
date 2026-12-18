@@ -27,20 +27,18 @@ tuliovianna-lab/
 
 ## What each module does
 
-- **`src/github_client.py`**: queries the public GitHub API for Pull Requests matching all of these criteria:
-  - Authored by `tuliovianna-lab`;
-  - Public (`is:public`);
-  - **Merged** (`is:merged`);
-  - In **external** repositories (`-user:tuliovianna-lab`).
+- **`src/github_client.py`**: queries the public GitHub API for:
+  - Owned public repositories (`type=owner`), excluding forks and the profile repository `<user>/<user>` by default, sorted by last push date (`pushed_at`);
+  - Public merged Pull Requests authored by `tuliovianna-lab` in **external** repositories (`-user:tuliovianna-lab`), along with each repository's short description.
 
-  It also fetches each repository's short description. It uses only the Python standard library — no external packages required.
+  It uses only the Python standard library — no external packages required.
 
 - **`src/markdown_builder.py`**: formats the data into:
-  1. A summary line with total merged PRs and repositories;
-  2. A clean table (one row per repository, description, linked count, and last contribution date);
+  1. A **Public Repositories** table (name, description, language, stars, and last update date);
+  2. An **Open Source Contributions** summary line and table (one row per repository, description, linked count, and last contribution date);
   3. A collapsible `<details>` section listing every merged PR with its number, title, link, and merge date.
 
-- **`src/update_readme.py`**: reads `README.md`, replaces only the content between `<!-- CONTRIBUTIONS:START -->` and `<!-- CONTRIBUTIONS:END -->`, and writes the file **only when there is an actual change**.
+- **`src/update_readme.py`**: reads `README.md`, replaces only the content between `<!-- REPOS:START -->` / `<!-- REPOS:END -->` and `<!-- CONTRIBUTIONS:START -->` / `<!-- CONTRIBUTIONS:END -->`, and writes the file **only when there is an actual change**.
 
 - **`.github/workflows/update-contributions.yml`**: runs `src/update_readme.py` every day at `06:00 UTC` (`03:00 BRT`). It can also be triggered manually via **Actions** → **Update profile contributions** → **Run workflow**.
 
@@ -58,6 +56,8 @@ python src/update_readme.py
 
 Optional flags:
 - `--username YOUR_USERNAME`: query another public GitHub user.
+- `--include-forks`: include forked repositories in the public repositories table.
+- `--include-profile-repo`: include the `<user>/<user>` profile repository in the table.
 - `--include-own`: include merged PRs in your own repositories.
 - `--readme path/to/file.md`: target a different Markdown file.
 

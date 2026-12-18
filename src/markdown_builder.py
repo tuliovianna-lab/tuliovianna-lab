@@ -1,4 +1,4 @@
-"""Builds the Markdown contributions section for the profile README."""
+"""Builds the Markdown sections for the GitHub profile README."""
 
 from __future__ import annotations
 
@@ -6,9 +6,11 @@ from datetime import datetime
 import re
 import urllib.parse
 
-from src.github_client import RepositorySummary
+from src.github_client import PublicRepository, RepositorySummary
 
 
+REPOS_START_MARKER = "<!-- REPOS:START -->"
+REPOS_END_MARKER = "<!-- REPOS:END -->"
 START_MARKER = "<!-- CONTRIBUTIONS:START -->"
 END_MARKER = "<!-- CONTRIBUTIONS:END -->"
 MAX_DESCRIPTION_LENGTH = 90
@@ -49,6 +51,36 @@ def _build_repo_prs_url(repo_full_name: str, username: str) -> str:
         {"q": f"is:pr author:{username} is:merged"}
     )
     return f"https://github.com/{repo_full_name}/pulls?{query}"
+
+
+def build_repositories_section(repos: list[PublicRepository]) -> str:
+    """Generates the Markdown table of owned public repositories."""
+    if not repos:
+        return "_No public repositories found yet._"
+
+    total_repos = len(repos)
+    repo_label = "public repository" if total_repos == 1 else "public repositories"
+
+    lines = [
+        f"Total: **{total_repos} {repo_label}** (sorted by last update, excluding forks).",
+        "",
+        "| Repository | Description | Language | Stars | Last updated |",
+        "| :--- | :--- | :---: | :---: | :---: |",
+    ]
+
+    for repo in repos:
+        description = (
+            escape_markdown_text(truncate_text(repo.description))
+            if repo.description
+            else "—"
+        )
+        language = escape_markdown_text(repo.language) if repo.language else "—"
+        updated_date = format_date_iso(repo.updated_at)
+        lines.append(
+            f"| [{repo.name}]({repo.url}) | {description} | {language} | {repo.stars} | {updated_date} |"
+        )
+
+    return "\n".join(lines)
 
 
 def build_contributions_section(
@@ -108,19 +140,29 @@ def build_contributions_section(
     return "\n".join(lines).rstrip()
 
 
-def replace_contributions_section(readme_content: str, section_markdown: str) -> str:
-    """Replaces the content between CONTRIBUTIONS:START and END markers."""
-    if START_MARKER not in readme_content or END_MARKER not in readme_content:
+def replace_marked_section(
+    readme_content: str,
+    start_marker: str,
+    end_marker: str,
+    section_markdown: str,
+) -> str:
+    """Replaces the content between the given HTML comment markers."""
+    if start_marker not in readme_content or end_marker not in readme_content:
         raise ValueError(
-            f"README must contain '{START_MARKER}' and '{END_MARKER}' markers."
+            f"README must contain '{start_marker}' and '{end_marker}' markers."
         )
 
     pattern = re.compile(
-        rf"({re.escape(START_MARKER)})(.*?)({re.escape(END_MARKER)})",
+        rf"({re.escape(start_marker)})(.*?)({re.escape(end_marker)})",
         flags=re.DOTALL,
     )
     replacement = f"\\1\n{section_markdown}\n\\3"
     updated, count = pattern.subn(replacement, readme_content, count=1)
     if count != 1:
-        raise ValueError("Could not update the contributions section in README.")
+        raise ValueError(f"Could not update section between {start_marker} and {end_marker}.")
     return updated
+
+
+def replace_contributions_section(readme_content: str, section_markdown: str) -> str:
+    """Replaces the content between CONTRIBUTIONS:START and END markers."""
+    return replace_marked_section(readme_content, START_MARKER, END_MARKER, section_markdown)

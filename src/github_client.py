@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+from typing import Any
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -12,6 +13,20 @@ import urllib.request
 API_BASE_URL = "https://api.github.com"
 USER_AGENT = "tuliovianna-lab-profile-updater"
 MAX_SEARCH_PAGES = 10  # GitHub Search API cap (10 * 100 = 1000 results).
+MAX_REPOS_PAGES = 10
+
+
+@dataclass(frozen=True)
+class PublicRepository:
+    """Represents a public repository owned by the user."""
+
+    name: str
+    full_name: str
+    url: str
+    description: str
+    language: str
+    stars: int
+    updated_at: str
 
 
 @dataclass(frozen=True)
@@ -40,7 +55,7 @@ class RepositorySummary:
         return max((pr.merged_at for pr in self.prs), default="")
 
 
-def _request_json(url: str, token: str | None = None) -> dict:
+def _request_json(url: str, token: str | None = None) -> Any:
     """Performs a GET request against the GitHub API and returns decoded JSON."""
     headers = {
         "Accept": "application/vnd.github+json",
@@ -69,6 +84,60 @@ def _extract_repo_full_name(repository_url: str) -> str:
     if marker not in repository_url:
         raise ValueError(f"Unexpected repository URL: {repository_url}")
     return repository_url.split(marker, maxsplit=1)[1].strip("/")
+
+
+def fetch_public_repositories(
+    username: str,
+    token: str | None = None,
+    include_forks: bool = False,
+    include_profile_repo: bool = False,
+) -> list[PublicRepository]:
+    """Fetches public repositories owned by the user, sorted by last push date."""
+    repos: list[PublicRepository] = []
+
+    for page in range(1, MAX_REPOS_PAGES + 1):
+        params = urllib.parse.urlencode(
+            {
+                "type": "owner",
+                "sort": "pushed",
+                "direction": "desc",
+                "per_page": 100,
+                "page": page,
+            }
+        )
+        items = _request_json(
+            f"{API_BASE_URL}/users/{urllib.parse.quote(username)}/repos?{params}",
+            token=token,
+        )
+        if not items:
+            break
+
+        for item in items:
+            if item.get("private", False):
+                continue
+            if not include_forks and item.get("fork", False):
+                continue
+            name = str(item["name"])
+            if not include_profile_repo and name.lower() == username.lower():
+                continue
+
+            repos.append(
+                PublicRepository(
+                    name=name,
+                    full_name=str(item["full_name"]),
+                    url=str(item["html_url"]),
+                    description=str(item.get("description") or "").strip(),
+                    language=str(item.get("language") or "").strip(),
+                    stars=int(item.get("stargazers_count", 0)),
+                    updated_at=str(item.get("pushed_at") or item.get("updated_at") or ""),
+                )
+            )
+
+        if len(items) < 100:
+            break
+
+    repos.sort(key=lambda repo: (repo.updated_at, repo.name.lower()), reverse=True)
+    return repos
 
 
 def fetch_merged_prs(

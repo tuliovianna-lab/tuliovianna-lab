@@ -44,7 +44,7 @@ tuliovianna-lab/
 
 - **`.github/workflows/update-contributions.yml`**: runs `src/update_readme.py` every day at `06:00 UTC` (`03:00 BRT`). It can also be triggered manually via **Actions** → **Update profile contributions** → **Run workflow**.
 
-- **`.github/workflows/update-metrics.yml`**: uses [`lowlighter/metrics`](https://github.com/lowlighter/metrics) with a compact configuration (`base: header, repositories`, `plugin_languages`, and `plugin_isocalendar` set to `half-year`) to generate `assets/metrics.svg` directly inside this repository using the built-in `GITHUB_TOKEN`. It runs daily at `06:00 UTC` (`03:00 BRT`) and only commits when data changes (`output_condition: data-changed`).
+- **`.github/workflows/update-metrics.yml`**: uses [`lowlighter/metrics`](https://github.com/lowlighter/metrics) with a compact configuration (`base: header, repositories`, `plugin_languages`, and `plugin_isocalendar` set to `half-year`) to generate `assets/metrics.svg` directly inside this repository. It reads public profile data using the read-only `METRICS_TOKEN` repository secret (so all public repositories and languages are included) and commits updates with the built-in `GITHUB_TOKEN`. It runs daily at `06:00 UTC` (`03:00 BRT`) and only commits when data changes (`output_condition: data-changed`).
 
 ## Running locally (optional)
 

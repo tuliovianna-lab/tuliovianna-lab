@@ -1,4 +1,4 @@
-# Arquivos e pastas locais / temporários
+# Local and temporary files/folders
 __pycache__/
 *.py[cod]
 .venv/

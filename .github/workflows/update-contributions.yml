@@ -1,8 +1,8 @@
-name: Atualizar contribuições do perfil
+name: Update profile contributions
 
 on:
   schedule:
-    # Roda diariamente às 06:00 UTC (03:00 no horário de Brasília)
+    # Runs daily at 06:00 UTC (03:00 BRT)
     - cron: "0 6 * * *"
   workflow_dispatch:
 
@@ -18,29 +18,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar repositório
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Configurar Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
-      - name: Atualizar seção de PRs mescladas no README
+      - name: Update merged PRs section in README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python src/update_readme.py
 
-      - name: Salvar alterações se houver novidades
+      - name: Commit and push changes if updated
         run: |
           if git diff --quiet README.md; then
-            echo "Sem novidades para publicar."
+            echo "No updates to publish."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "chore: atualizar lista de PRs mescladas"
+          git commit -m "chore: update merged PRs list"
           git push

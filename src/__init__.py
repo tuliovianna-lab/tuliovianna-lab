@@ -1,1 +1,1 @@
-"""Pacote para geração automática da seção de contribuições do perfil."""
+"""Package for automatically updating the GitHub profile contributions section."""

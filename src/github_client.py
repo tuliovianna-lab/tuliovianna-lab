@@ -1,4 +1,4 @@
-"""Cliente leve para a API REST pública do GitHub (sem dependências externas)."""
+"""Lightweight client for the public GitHub REST API (zero external dependencies)."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ import urllib.request
 
 API_BASE_URL = "https://api.github.com"
 USER_AGENT = "tuliovianna-lab-profile-updater"
-MAX_SEARCH_PAGES = 10  # Limite da Search API do GitHub (10 * 100 = 1000 itens).
+MAX_SEARCH_PAGES = 10  # GitHub Search API cap (10 * 100 = 1000 results).
 
 
 @dataclass(frozen=True)
 class PullRequest:
-    """Representa uma Pull Request mesclada em um repositório público."""
+    """Represents a merged Pull Request in a public repository."""
 
     repo_full_name: str
     number: int
@@ -27,7 +27,7 @@ class PullRequest:
 
 @dataclass(frozen=True)
 class RepositorySummary:
-    """Agrupa as Pull Requests mescladas de um mesmo repositório."""
+    """Groups merged Pull Requests belonging to the same repository."""
 
     full_name: str
     url: str
@@ -36,12 +36,12 @@ class RepositorySummary:
 
     @property
     def latest_merged_at(self) -> str:
-        """Retorna a data ISO da PR mais recentemente mesclada neste repositório."""
+        """Returns the ISO timestamp of the most recently merged PR in this repo."""
         return max((pr.merged_at for pr in self.prs), default="")
 
 
 def _request_json(url: str, token: str | None = None) -> dict:
-    """Faz uma requisição GET na API do GitHub e devolve o JSON decodificado."""
+    """Performs a GET request against the GitHub API and returns decoded JSON."""
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": USER_AGENT,
@@ -57,17 +57,17 @@ def _request_json(url: str, token: str | None = None) -> dict:
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(
-            f"Erro HTTP {exc.code} ao consultar {url}: {body[:300]}"
+            f"HTTP {exc.code} error while requesting {url}: {body[:300]}"
         ) from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Falha de rede ao consultar {url}: {exc.reason}") from exc
+        raise RuntimeError(f"Network error while requesting {url}: {exc.reason}") from exc
 
 
 def _extract_repo_full_name(repository_url: str) -> str:
-    """Extrai 'dono/repo' a partir da URL da API (ex.: .../repos/dono/repo)."""
+    """Extracts 'owner/repo' from a GitHub API URL (e.g. .../repos/owner/repo)."""
     marker = "/repos/"
     if marker not in repository_url:
-        raise ValueError(f"URL de repositório inesperada: {repository_url}")
+        raise ValueError(f"Unexpected repository URL: {repository_url}")
     return repository_url.split(marker, maxsplit=1)[1].strip("/")
 
 
@@ -76,7 +76,7 @@ def fetch_merged_prs(
     token: str | None = None,
     include_own_repos: bool = False,
 ) -> list[PullRequest]:
-    """Busca todas as PRs públicas mescladas criadas pelo usuário informado."""
+    """Fetches all public merged PRs authored by the given user."""
     query_parts = [
         "type:pr",
         f"author:{username}",
@@ -126,7 +126,7 @@ def fetch_merged_prs(
 
 
 def fetch_repo_description(repo_full_name: str, token: str | None = None) -> str:
-    """Busca a descrição pública de um repositório (retorna vazio se indisponível)."""
+    """Fetches a repository's public description (returns empty string if unavailable)."""
     url = f"{API_BASE_URL}/repos/{repo_full_name}"
     try:
         data = _request_json(url, token=token)
@@ -140,7 +140,7 @@ def group_by_repository(
     prs: list[PullRequest],
     token: str | None = None,
 ) -> list[RepositorySummary]:
-    """Agrupa as PRs por repositório e ordena por volume e recência."""
+    """Groups PRs by repository and sorts by count and recency."""
     grouped: dict[str, list[PullRequest]] = {}
     for pr in prs:
         grouped.setdefault(pr.repo_full_name, []).append(pr)

@@ -1,4 +1,4 @@
-"""Atualiza o README do perfil com os repositórios onde há PRs mescladas."""
+"""Updates the profile README with repositories containing merged Pull Requests."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sys
 
-# Permite executar tanto `python src/update_readme.py` quanto `python -m src.update_readme`.
+# Allows running both `python src/update_readme.py` and `python -m src.update_readme`.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -24,40 +24,40 @@ DEFAULT_README_PATH = PROJECT_ROOT / "README.md"
 
 
 def parse_args() -> argparse.Namespace:
-    """Lê os argumentos opcionais da linha de comando."""
+    """Parses optional command-line arguments."""
     parser = argparse.ArgumentParser(
-        description="Atualiza a lista de repositórios com PRs mescladas no README."
+        description="Updates the list of repositories with merged PRs in README.md."
     )
     parser.add_argument(
         "--username",
         default=os.environ.get("GITHUB_USERNAME", DEFAULT_USERNAME),
-        help=f"Usuário do GitHub (padrão: {DEFAULT_USERNAME}).",
+        help=f"GitHub username (default: {DEFAULT_USERNAME}).",
     )
     parser.add_argument(
         "--readme",
         type=Path,
         default=DEFAULT_README_PATH,
-        help="Caminho do arquivo README.md a ser atualizado.",
+        help="Path to the README.md file to update.",
     )
     parser.add_argument(
         "--include-own",
         action="store_true",
-        help="Inclui PRs mescladas nos próprios repositórios do usuário.",
+        help="Include merged PRs in the user's own repositories.",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Exibe o trecho gerado sem modificar o README.md.",
+        help="Print the generated section without modifying README.md.",
     )
     return parser.parse_args()
 
 
 def main() -> int:
-    """Executa a coleta na API do GitHub e atualiza o README se houver mudança."""
+    """Fetches merged PRs from the GitHub API and updates README.md if changed."""
     args = parse_args()
     token = os.environ.get("GITHUB_TOKEN") or None
 
-    print(f"Buscando PRs públicas mescladas de '{args.username}'...")
+    print(f"Fetching public merged PRs for '{args.username}'...")
     prs = fetch_merged_prs(
         username=args.username,
         token=token,
@@ -67,7 +67,7 @@ def main() -> int:
     section = build_contributions_section(repos, username=args.username)
 
     if args.dry_run:
-        print("\n--- PRÉVIA DA SEÇÃO GERADA ---\n")
+        print("\n--- GENERATED SECTION PREVIEW ---\n")
         print(section)
         return 0
 
@@ -75,13 +75,13 @@ def main() -> int:
     updated = replace_contributions_section(original, section)
 
     if updated == original:
-        print("Nenhuma alteração detectada. O README.md já está atualizado.")
+        print("No changes detected. README.md is already up to date.")
         return 0
 
     args.readme.write_text(updated, encoding="utf-8", newline="\n")
     print(
-        f"README.md atualizado com {len(prs)} PRs mescladas "
-        f"em {len(repos)} repositórios."
+        f"Updated README.md with {len(prs)} merged PRs "
+        f"across {len(repos)} repositories."
     )
     return 0
 

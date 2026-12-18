@@ -2,7 +2,7 @@
 
 ## Stats
 
-![GitHub Stats](https://github-stats-extended.vercel.app/api?username=tuliovianna-lab&show_icons=true&include_all_commits=true&count_private=false&theme=transparent)
+![GitHub Metrics](assets/metrics.svg)
 
 ## Open Source Contributions (Merged PRs)
 

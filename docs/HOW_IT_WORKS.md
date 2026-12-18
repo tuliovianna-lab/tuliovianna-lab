@@ -10,7 +10,10 @@ This is the special `tuliovianna-lab/tuliovianna-lab` repository. Because its na
 tuliovianna-lab/
 ├── .github/
 │   └── workflows/
-│       └── update-contributions.yml  # Daily GitHub Actions automation
+│       ├── update-contributions.yml  # Daily automation for the merged PRs table
+│       └── update-metrics.yml        # Daily automation for assets/metrics.svg
+├── assets/
+│   └── metrics.svg                   # Generated compact lowlighter/metrics SVG
 ├── docs/
 │   └── HOW_IT_WORKS.md               # This guide
 ├── src/
@@ -40,6 +43,8 @@ tuliovianna-lab/
 - **`src/update_readme.py`**: reads `README.md`, replaces only the content between `<!-- CONTRIBUTIONS:START -->` and `<!-- CONTRIBUTIONS:END -->`, and writes the file **only when there is an actual change**.
 
 - **`.github/workflows/update-contributions.yml`**: runs `src/update_readme.py` every day at `06:00 UTC` (`03:00 BRT`). It can also be triggered manually via **Actions** → **Update profile contributions** → **Run workflow**.
+
+- **`.github/workflows/update-metrics.yml`**: uses [`lowlighter/metrics`](https://github.com/lowlighter/metrics) with a compact configuration (`base: header, repositories`, `plugin_languages`, and `plugin_isocalendar` set to `half-year`) to generate `assets/metrics.svg` directly inside this repository using the built-in `GITHUB_TOKEN`. It runs daily at `06:00 UTC` (`03:00 BRT`) and only commits when data changes (`output_condition: data-changed`).
 
 ## Running locally (optional)
 

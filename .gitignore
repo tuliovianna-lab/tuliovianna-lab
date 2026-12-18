@@ -1,0 +1,7 @@
+# Arquivos e pastas locais / temporários
+__pycache__/
+*.py[cod]
+.venv/
+.env
+local/
+output/

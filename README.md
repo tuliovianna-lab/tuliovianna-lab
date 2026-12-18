@@ -2,7 +2,7 @@
 
 ## Estatísticas
 
-![Estatísticas do GitHub](https://github-readme-stats.vercel.app/api?username=tuliovianna-lab&show_icons=true&include_all_commits=true&count_private=false&theme=transparent)
+![Estatísticas do GitHub](https://github-stats-extended.vercel.app/api?username=tuliovianna-lab&show_icons=true&include_all_commits=true&count_private=false&theme=transparent)
 
 ## Contribuições Open Source (PRs mescladas)
 

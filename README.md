@@ -7,10 +7,11 @@
 ## Public Repositories
 
 <!-- REPOS:START -->
-Total: **5 public repositories** (sorted by last update, excluding forks).
+Total: **6 public repositories** (sorted by last update, excluding forks).
 
 | Repository | Description | Language | Stars | Last updated |
 | :--- | :--- | :---: | :---: | :---: |
+| [chess-pdf-pgn](https://github.com/tuliovianna-lab/chess-pdf-pgn) | Turns a printed chess book in PDF, scanned or not, into PGN: moves, variations, comments… | Rust | 0 | 2026-12-19 |
 | [chesstal-rs](https://github.com/tuliovianna-lab/chesstal-rs) | Chess image to FEN: recognize chess positions from screenshots and printed diagrams… | Rust | 0 | 2026-12-18 |
 | [chesstal-desktop](https://github.com/tuliovianna-lab/chesstal-desktop) | Desktop app (Tauri) for ChessTal: chess diagram / screenshot → FEN | TypeScript | 1 | 2026-12-07 |
 | [chesstal](https://github.com/tuliovianna-lab/chesstal) | Lightweight Python library using computer vision & CNN to detect chessboards from images… | Python | 1 | 2026-12-06 |

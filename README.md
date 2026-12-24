@@ -23,7 +23,7 @@ Total: **7 public repositories** (sorted by last update, excluding forks).
 ## Open Source Contributions (Merged PRs)
 
 <!-- CONTRIBUTIONS:START -->
-Total: **13 merged PRs** across **6 public repositories**.
+Total: **14 merged PRs** across **7 public repositories**.
 
 | Repository | Description | Merged PRs | Last contribution |
 | :--- | :--- | :---: | :---: |
@@ -31,11 +31,12 @@ Total: **13 merged PRs** across **6 public repositories**.
 | [ltdrdata/ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) | Custom nodes pack for ComfyUI This custom node helps to conveniently enhance images… | [2](https://github.com/ltdrdata/ComfyUI-Impact-Pack/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-11-26 |
 | [hydropix/TranslateBooksWithLLMs](https://github.com/hydropix/TranslateBooksWithLLMs) | Translate full-length books and documents with Ollama, OpenAI-compatible, Gemini… | [2](https://github.com/hydropix/TranslateBooksWithLLMs/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-11-08 |
 | [mutonby/openshorts](https://github.com/mutonby/openshorts) | Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment… | [2](https://github.com/mutonby/openshorts/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-08-20 |
+| [ltdrdata/ComfyUI-Inspire-Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) | This repository offers various extension nodes for ComfyUI. Nodes here have different… | [1](https://github.com/ltdrdata/ComfyUI-Inspire-Pack/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-12-24 |
 | [Lakis01/Brett](https://github.com/Lakis01/Brett) | Chess preparation workspace: databases, cloud-analysis and player-specific preparation | [1](https://github.com/Lakis01/Brett/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-12-18 |
 | [pab1it0/chess-mcp](https://github.com/pab1it0/chess-mcp) | A Model Context Protocol server for Chess.com's Published Data API. This provides… | [1](https://github.com/pab1it0/chess-mcp/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-06-26 |
 
 <details>
-<summary>View all merged PRs (13)</summary>
+<summary>View all merged PRs (14)</summary>
 
 #### [itshak/cbvault](https://github.com/itshak/cbvault)
 - [#22](https://github.com/itshak/cbvault/pull/22) — [search-annotations] Map the Annotations page onto shared predicates (2026-12-16)
@@ -55,6 +56,9 @@ Total: **13 merged PRs** across **6 public repositories**.
 #### [mutonby/openshorts](https://github.com/mutonby/openshorts)
 - [#72](https://github.com/mutonby/openshorts/pull/72) — Clip editor: source monitor, three-point editing, and a timeline that works while edited (2026-08-20)
 - [#70](https://github.com/mutonby/openshorts/pull/70) — feat: manual reframing, per scene (2026-08-19)
+
+#### [ltdrdata/ComfyUI-Inspire-Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack)
+- [#317](https://github.com/ltdrdata/ComfyUI-Inspire-Pack/pull/317) — fixed: Prompt Builder - with Nodes 2.0 the preset combo offered only #PRESET (2026-12-24)
 
 #### [Lakis01/Brett](https://github.com/Lakis01/Brett)
 - [#7](https://github.com/Lakis01/Brett/pull/7) — Set up position from an image (optional image-import feature) (2026-12-18)

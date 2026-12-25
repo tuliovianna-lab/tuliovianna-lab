@@ -23,12 +23,12 @@ Total: **7 public repositories** (sorted by last update, excluding forks).
 ## Open Source Contributions (Merged PRs)
 
 <!-- CONTRIBUTIONS:START -->
-Total: **14 merged PRs** across **7 public repositories**.
+Total: **15 merged PRs** across **7 public repositories**.
 
 | Repository | Description | Merged PRs | Last contribution |
 | :--- | :--- | :---: | :---: |
 | [itshak/cbvault](https://github.com/itshak/cbvault) | Native Rust library and CLI for ChessBase CBH/2CBH databases, CTG opening books, CBV/CBZ… | [5](https://github.com/itshak/cbvault/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-12-16 |
-| [ltdrdata/ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) | Custom nodes pack for ComfyUI This custom node helps to conveniently enhance images… | [2](https://github.com/ltdrdata/ComfyUI-Impact-Pack/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-11-26 |
+| [ltdrdata/ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) | Custom nodes pack for ComfyUI This custom node helps to conveniently enhance images… | [3](https://github.com/ltdrdata/ComfyUI-Impact-Pack/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-12-25 |
 | [hydropix/TranslateBooksWithLLMs](https://github.com/hydropix/TranslateBooksWithLLMs) | Translate full-length books and documents with Ollama, OpenAI-compatible, Gemini… | [2](https://github.com/hydropix/TranslateBooksWithLLMs/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-11-08 |
 | [mutonby/openshorts](https://github.com/mutonby/openshorts) | Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment… | [2](https://github.com/mutonby/openshorts/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-08-20 |
 | [ltdrdata/ComfyUI-Inspire-Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) | This repository offers various extension nodes for ComfyUI. Nodes here have different… | [1](https://github.com/ltdrdata/ComfyUI-Inspire-Pack/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-12-24 |
@@ -36,7 +36,7 @@ Total: **14 merged PRs** across **7 public repositories**.
 | [pab1it0/chess-mcp](https://github.com/pab1it0/chess-mcp) | A Model Context Protocol server for Chess.com's Published Data API. This provides… | [1](https://github.com/pab1it0/chess-mcp/pulls?q=is%3Apr+author%3Atuliovianna-lab+is%3Amerged) | 2026-06-26 |
 
 <details>
-<summary>View all merged PRs (14)</summary>
+<summary>View all merged PRs (15)</summary>
 
 #### [itshak/cbvault](https://github.com/itshak/cbvault)
 - [#22](https://github.com/itshak/cbvault/pull/22) — [search-annotations] Map the Annotations page onto shared predicates (2026-12-16)
@@ -46,6 +46,7 @@ Total: **14 merged PRs** across **7 public repositories**.
 - [#8](https://github.com/itshak/cbvault/pull/8) — [ctg-opening-books] Add a read-only ChessBase opening book reader (2026-11-17)
 
 #### [ltdrdata/ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack)
+- [#1391](https://github.com/ltdrdata/ComfyUI-Impact-Pack/pull/1391) — feat(wildcard): improved version of LoraWildcardSource, driven by the control of its dropdown (2026-12-25)
 - [#1317](https://github.com/ltdrdata/ComfyUI-Impact-Pack/pull/1317) — feat(wildcard): add TextWildcardSource node with fixed / random / sequential / batch modes (2026-11-26)
 - [#1219](https://github.com/ltdrdata/ComfyUI-Impact-Pack/pull/1219) — feat(wildcard): add generic LoraWildcardSource node with dynamic category scanning, example workflow and sample styles (2026-10-31)
 
